@@ -1,8 +1,19 @@
-import Image from "next/image";
+import { Download } from "lucide-react";
+import VoiceOps from "./components/VoiceOps";
+import CareerMode from "./components/CareerMode";
 import HeroAvatar from "./components/HeroAvatar";
 import ServicesSection from "./components/ServicesSection";
 import WorkSlider from "./components/WorkSlider";
 import FieldOpsSection from "./components/FieldOpsSection";
+
+const resume = "/Shubham-Rathod-Resume.pdf";
+const impact = [
+  "4 enterprise clients",
+  "10+ country lines",
+  "~13K calls evaluated",
+  "NumPy contributor",
+  "AWS certified",
+];
 
 const work = [
   {
@@ -122,6 +133,14 @@ export default function Home() {
             <span>Work</span>
             <span aria-hidden="true">Work</span>
           </a>
+          <a href="#voice-ops">
+            <span>Voice Ops</span>
+            <span aria-hidden="true">Voice Ops</span>
+          </a>
+          <a href="#career">
+            <span>Career</span>
+            <span aria-hidden="true">Career</span>
+          </a>
           <a href="#services" className="hide-mobile">
             <span>Services</span>
             <span aria-hidden="true">Services</span>
@@ -130,11 +149,11 @@ export default function Home() {
             <span>About</span>
             <span aria-hidden="true">About</span>
           </a>
-          <a href="https://www.linkedin.com/in/shubham-rathod-821a01202/" target="_blank" rel="noopener noreferrer">
+          <a className="hide-mobile" href="https://www.linkedin.com/in/shubham-rathod-821a01202/" target="_blank" rel="noopener noreferrer">
             <span>LinkedIn</span>
             <span aria-hidden="true">LinkedIn</span>
           </a>
-          <a href="https://drive.google.com/file/d/17De1K-upPAE7M0uE8Q8ixuyyaNDv5PPr/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <a href={resume} target="_blank" rel="noopener noreferrer">
             <span>Resume</span>
             <span aria-hidden="true">Resume</span>
           </a>
@@ -173,19 +192,34 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-divider" aria-hidden="true" />
-            <p>
-              A full stack developer & UI/UX enthusiast crafting modern, high-performance websites and applications.
-            </p>
+            <div className="hero-intro">
+              <p>
+                I’m a <strong>Forward Deployed AI Engineer</strong> building voice agents,
+                automation tools and full-stack apps for enterprise teams.
+              </p>
+              <p>Now at <a href="#career">Blackngreen</a>. Previously at Apexneural.</p>
+            </div>
             <div className="hero-actions">
               <a href="#work" className="hero-btn-primary">
-                VIEW MY WORK <span className="arrow">→</span>
+                EXPLORE MY WORK <span className="arrow">→</span>
+              </a>
+              <a href={resume} download className="hero-btn-secondary">
+                <Download size={16} strokeWidth={2.5} aria-hidden="true" /> DOWNLOAD RESUME
               </a>
             </div>
           </div>
 
         </section>
 
-        <div className="section-divider" />
+        <div className="impact-ticker">
+          <div>
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1}>
+                {impact.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            ))}
+          </div>
+        </div>
 
         <section className="work-section" id="work" aria-label="Work">
           <div className="work-background" aria-hidden="true" />
@@ -196,6 +230,8 @@ export default function Home() {
           <div className="work-foreground" aria-hidden="true" />
         </section>
 
+        <VoiceOps />
+        <CareerMode />
         <ServicesSection services={services} />
 
         <FieldOpsSection />

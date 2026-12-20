@@ -26,8 +26,8 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Shubham Rathod | Full-Stack Developer & AI Engineer",
-  description: "A bold, playful full-stack and AI engineering portfolio.",
+  title: "Shubham Rathod | Forward Deployed AI Engineer",
+  description: "Explore Shubham Rathod’s work on production voice agents, enterprise automation and full-stack applications.",
 };
 
 export default function RootLayout({

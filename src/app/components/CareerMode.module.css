@@ -1,0 +1,119 @@
+.section {
+  background: #9499ff;
+  border-bottom: var(--border-width) solid;
+  padding: clamp(52px, 6vw, 112px) var(--site-margin) clamp(60px, 7vw, 130px);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  margin-bottom: clamp(30px, 3.5vw, 72px);
+}
+
+.heading h2 {
+  font: 850 10.5vw/0.8 var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.heading span {
+  flex: 1;
+  height: 4.8vw;
+  transform: skew(-15deg);
+  background: conic-gradient(#000 25%, transparent 0 50%, #000 0 75%, transparent 0) 0 0/3.2vw 3.2vw;
+}
+
+.roster {
+  --number-width: clamp(78px, 9vw, 180px);
+  --inset: clamp(16px, 2.2vw, 52px);
+  border: 3px solid;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 8px 8px;
+}
+
+.roster details { background: var(--color-gold); scroll-margin-top: var(--header-height); }
+.roster details:nth-child(2) { background: #8aff70; }
+.roster details:nth-child(3) { background: #ff9079; }
+.roster details + details { border-top: 3px solid; }
+
+.roster summary {
+  display: grid;
+  grid-template-columns: var(--number-width) 1fr 31% auto;
+  align-items: center;
+  padding-right: var(--inset);
+  cursor: pointer;
+  list-style: none;
+}
+
+.roster summary::-webkit-details-marker { display: none; }
+.roster summary:focus-visible { outline: 4px solid var(--color-purple); outline-offset: -5px; }
+.number, .company {
+  font: 850 clamp(36px, 4.5vw, 92px)/0.95 var(--heading-font);
+  text-transform: uppercase;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  border-right: 2px solid;
+  font-style: italic;
+}
+
+.company { padding: 0.4em var(--inset); }
+.position { font-size: clamp(14px, 1.3vw, 22px); font-weight: 750; line-height: 1.4; }
+.position small { display: block; font-weight: 500; margin-top: 0.2em; }
+.toggle {
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 3.4vw, 70px);
+  aspect-ratio: 1;
+  border: 2px solid;
+  border-radius: 50%;
+  transition: transform 240ms, background 180ms, color 180ms;
+}
+.toggle svg { width: 64%; height: 64%; }
+.roster summary:hover .toggle, .roster details[open] .toggle { background: black; color: white; border-color: black; }
+.roster details[open] .toggle { transform: rotate(45deg); }
+
+.details {
+  padding: var(--inset) calc(var(--inset) * 1.5) var(--inset) calc(var(--number-width) + var(--inset));
+  background: #fffdf4;
+  border-top: 2px solid;
+  font-size: clamp(14px, 1.16vw, 21px);
+  line-height: 1.55;
+}
+
+.details ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em 3.2vw; }
+.details li { display: flex; gap: 0.7em; }
+.details li::before { content: "✦"; color: var(--color-secondary); }
+.details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 1em;
+  font: 850 1.5em/1 var(--heading-font);
+  text-transform: uppercase;
+  border-bottom: 2px solid;
+}
+.details a:hover { color: var(--color-secondary); }
+.roster details[open] .details { animation: reveal 280ms ease-out; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 800px) {
+  .heading h2 { font-size: 14vw; }
+  .roster { --number-width: clamp(45px, 11vw, 80px); --inset: 12px; box-shadow: 5px 5px; }
+  .roster summary { grid-template-columns: var(--number-width) 1fr auto; }
+  .number, .toggle { grid-row: 1 / 3; }
+  .toggle { grid-column: 3; width: 32px; }
+  .number, .company { font-size: clamp(28px, 7vw, 44px); }
+  .company { padding-bottom: 4px; }
+  .position { padding: 0 8px 14px var(--inset); font-size: 13px; }
+  .details { padding: 20px 16px; }
+  .details ul { grid-template-columns: 1fr; gap: 12px; }
+}

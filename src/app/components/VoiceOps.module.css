@@ -1,0 +1,145 @@
+.section {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 5vw;
+  align-items: center;
+  background: var(--color-ice);
+  padding: clamp(52px, 6vw, 116px) var(--site-margin);
+  border-bottom: var(--border-width) solid;
+}
+
+.copy h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  font: 850 9vw/0.8 var(--heading-font);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.copy h2 span {
+  width: 0.82em;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--color-gold);
+  border: 3px solid;
+  box-shadow: 0 0.045em;
+  border-radius: 50%;
+  transform: rotate(13deg);
+  transition: transform 320ms ease;
+}
+
+.copy h2 span:hover { transform: rotate(-12deg) scale(1.08); }
+.copy h2 svg { width: 62%; height: 62%; }
+.copy p {
+  margin: 2vw 0 2.6vw;
+  font-size: clamp(15px, 1.28vw, 22px);
+  line-height: 1.55;
+  font-weight: 500;
+  max-width: 52ch;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid;
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 1.25em 0.6em 1.25em 0;
+  border-bottom: 2px solid;
+}
+
+.stats > div:nth-child(2n) { border-left: 2px solid; padding-left: 1.3em; }
+.stats dt { font-size: clamp(13px, 1.06vw, 18px); font-weight: 600; line-height: 1.35; }
+.stats dd { font: 850 clamp(36px, 4.2vw, 84px)/0.95 var(--heading-font); margin-bottom: 0.15em; }
+
+.console {
+  min-width: 0;
+  background: #fffdf4;
+  border: 3px solid;
+  border-radius: 18px;
+  box-shadow: 8px 8px;
+  overflow: hidden;
+  font-size: clamp(14px, 1.1vw, 19px);
+}
+
+.console button { cursor: pointer; }
+.console button:focus-visible { outline: 3px solid #623bff; outline-offset: -3px; }
+.deck { background: #000; color: white; padding: 1.2em 1.5em 1.6em; }
+.deck a { text-decoration: underline; }
+.label, .controls { display: flex; align-items: center; gap: 1em; }
+.label {
+  justify-content: space-between;
+  font: 800 clamp(25px, 2.4vw, 44px)/1 var(--heading-font);
+  text-transform: uppercase;
+  margin-bottom: 0.65em;
+}
+.label small { font: bold 0.42em monospace; letter-spacing: 0.06em; color: var(--color-ice); }
+.play {
+  border-radius: 50%;
+  width: 3.6em;
+  height: 3.6em;
+  background: var(--color-gold);
+  color: #000;
+  display: grid;
+  place-items: center;
+  transition: transform 180ms ease;
+}
+.play:hover { transform: scale(1.08); }
+.time { font: bold 0.9em monospace; white-space: nowrap; }
+.wave { position: relative; flex: 1; }
+.wave svg, .wave input { width: 100%; height: 3.6em; }
+.wave input { position: absolute; inset: 0; cursor: pointer; opacity: 0; }
+.wave:focus-within { outline: 2px solid white; outline-offset: 3px; }
+.switcher { display: flex; border-bottom: 2px solid; }
+.switcher button {
+  flex: 1;
+  font: 800 1.45em/1 var(--heading-font);
+  text-transform: uppercase;
+  padding: 0.55em 0;
+  transition: background 180ms ease;
+}
+.switcher button + button { border-left: 2px solid; }
+.switcher button:hover { background: var(--color-ice); }
+.switcher button[aria-pressed="true"] { background: var(--color-gold); }
+.sheet { padding: 1em; min-height: 23em; line-height: 1.45; }
+.line {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  width: 100%;
+  padding: 0.75em;
+  border-radius: 6px;
+  text-align: left;
+  transition: background 180ms ease;
+}
+.line b, .sheet dt { font-weight: 800; }
+.line[data-tool="true"] span { font: 600 0.94em/1.5 monospace; overflow-wrap: anywhere; }
+.line[data-tool="true"] b { color: #5136ad; }
+.line:hover { background: #0001; }
+.line[aria-current] { background: var(--color-ice); }
+.sheet dl > div { padding: 0.7em; }
+.sheet dl > div + div { border-top: 1px dashed #0005; }
+
+@media (max-width: 960px) {
+  .section { grid-template-columns: 1fr; gap: 36px; padding-inline: max(var(--site-margin), (100vw - 660px) / 2); }
+  .copy h2 { font-size: clamp(65px, 18vw, 140px); }
+  .copy p { margin: 22px 0; max-width: none; }
+  .stats dd { font-size: clamp(32px, 9vw, 56px); }
+  .stats > div:nth-child(2n) { padding-left: 0.7em; }
+  .console { box-shadow: 5px 5px; }
+}
+
+@media (max-width: 540px) {
+  .sheet { padding: 0.6em; min-height: 27em; }
+  .line { padding: 0.65em 0.45em; grid-template-columns: 3.9em 1fr; }
+  .label, .controls { gap: 0.5em; }
+  .deck { padding: 1em; }
+  .time { font-size: 0.8em; }
+  .switcher button { font-size: 1.27em; }
+  .play { width: 3em; height: 3em; }
+}
